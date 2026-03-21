@@ -43,7 +43,17 @@ export function AuthProvider({ children }) {
 
   const logout = () => setToken(null);
 
-  const value = { token, register, login, logout };
+  const deleteAct = async (id) => {
+    const response = await fetch(API + "/activities/" + id, {
+      method: "DELETE",
+      headers: { Authorization: `Bearer ${token}` },
+    });
+    if (!response.ok) {
+      throw Error("You must be the authorized to delete this activity");
+    }
+  };
+
+  const value = { token, register, login, logout, deleteAct };
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;
 }
 
